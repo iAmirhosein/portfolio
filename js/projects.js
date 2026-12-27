@@ -8,6 +8,7 @@
  *   placeholder  true یعنی نمونه‌ی ساختگی است و روی سایت برچسب «نمونه» می‌خورد
  *   selected     true یعنی در «Selected Work» با Case Study نمایش داده می‌شود؛ بقیه در فهرست «More projects»
  *   year         سال انجام پروژه (عدد میلادی؛ در نسخه‌ی فارسی خودکار با رقم فارسی نمایش داده می‌شود)
+ *   to           سال پایان (اختیاری)؛ null یعنی «اکنون»
  *   title        { fa, en } عنوان
  *   role         { fa, en } نقش شما یا نوع اپ
  *   description  { fa, en } توضیح کوتاه (یک جمله؛ زیر عنوان کارت و صفحه‌ی جزئیات)
@@ -18,6 +19,7 @@
  *   myRole       { title: { fa, en }, body: { fa, en } } نقش شما
  *   features     { fa: [...], en: [...] } قابلیت‌های کلیدی
  *   highlights   [{ title: { fa, en }, body: { fa, en } }] نکته‌های فنی
+ *   client       { fa, en } شرکت، کشور و نوع همکاری
  *   status       { fa, en } وضعیت پروژه
  *   screenshots  فهرست مسیر اسکرین‌شات‌ها (عمودی، مثلاً assets/projects/<id>/01.jpg)
  *
@@ -32,9 +34,10 @@ window.PROJECTS = [
   {
     id: "alpha-shome",
     selected: true,
-    year: 2025,
+    year: 2020,
+    to: null,
     title: { fa: "Alpha SHome", en: "Alpha SHome" },
-    role: { fa: "خانه‌ی هوشمند · از ۲۰۲۰، در App Store و استورهای ایرانی", en: "Smart home · since 2020, on the App Store and Iranian stores" },
+    role: { fa: "خانه‌ی هوشمند · در App Store و استورهای ایرانی", en: "Smart home · on the App Store and Iranian stores" },
     description: {
       fa: "پلتفرمی یکپارچه در iOS برای کنترل و مدیریت دستگاه‌های خانه‌ی هوشمند.",
       en: "A unified iOS platform for controlling and managing smart home devices."
@@ -63,10 +66,26 @@ window.PROJECTS = [
       }
     },
     features: {
-      fa: ["مدیریت یکپارچه‌ی دستگاه‌های هوشمند", "رابط کنترل اختصاصی برای هر نوع دستگاه", "ارتباط با دستگاه‌ها روی شبکه‌ی محلی", "دسترسی و کنترل از راه دور", "ارتباط و به‌روزرسانی بلادرنگ وضعیت دستگاه‌ها", "پیدا کردن و راه‌اندازی دستگاه‌ها", "احراز هویت و مدیریت دسترسی کاربران", "پشتیبانی از فارسی و انگلیسی"],
-      en: ["Unified smart device management", "Device-specific control interfaces", "Local network device communication", "Remote device access and control", "Real-time communication and device updates", "Device discovery and provisioning", "User authentication and access management", "Persian and English localization"]
+      fa: ["مدیریت یکپارچه‌ی دستگاه‌های هوشمند", "رابط کنترل اختصاصی برای هر نوع دستگاه", "ارتباط با دستگاه‌ها روی شبکه‌ی محلی", "دسترسی و کنترل از راه دور", "ارتباط و به‌روزرسانی بلادرنگ وضعیت دستگاه‌ها", "پیدا کردن و راه‌اندازی دستگاه‌ها", "احراز هویت و مدیریت دسترسی کاربران", "پشتیبانی از فارسی و انگلیسی", "روتین‌های خودکار", "دسترسی مشترک اعضای خانه"],
+      en: ["Unified smart device management", "Device-specific control interfaces", "Local network device communication", "Remote device access and control", "Real-time communication and device updates", "Device discovery and provisioning", "User authentication and access management", "Persian and English localization", "Automated routines", "Shared home access"]
     },
     highlights: [
+      {
+        title: { fa: "در مقیاس واقعی", en: "In Real Use" },
+        body: { fa: "بیش از ۲ هزار دستگاه ثبت‌شده در ۱۵ نوع مختلف، و بیش از ۴۰ نسخه از سال ۲۰۲۱.", en: "2,000+ registered devices across 15 device types, with 40+ versions delivered since 2021." }
+      },
+      {
+        title: { fa: "کنترل رمزنگاری‌شده از راه دور", en: "Encrypted Remote Control" },
+        body: { fa: "کنترل از راه دور با MQTT و رمزنگاری AES را پیشنهاد دادم و پیاده کردم تا دستگاه‌ها بیرون از خانه هم در دسترس باشند.", en: "Proposed and built remote control over AES-encrypted MQTT, so devices work from anywhere, not only on home Wi-Fi." }
+      },
+      {
+        title: { fa: "نسخه‌ی ۲، در حال توسعه", en: "Version 2.0, in Progress" },
+        body: { fa: "بازطراحی کامل رابط کاربری با دیزاین‌سیستم مشترک، معماری لایه‌ای MVVM، نسخه‌ی iPad، پشتیبانی از زبان‌های راست‌به‌چپ و بیش از ۸۰۰ تست خودکار.", en: "A complete UI redesign with a shared design system, a layered MVVM architecture, iPad layouts, right-to-left support and 800+ automated tests." }
+      },
+      {
+        title: { fa: "پنل‌های کنترل همراه", en: "Companion Control Panels" },
+        body: { fa: "پنل‌های iPad و iPhone را برای روشنایی، پرده، امنیت و سیستم صوتی و تصویری ساختم.", en: "Built iPad and iPhone control panels for lighting, curtains, security and multimedia." }
+      },
       {
         title: { fa: "ارتباط محلی و از راه دور", en: "Local & Remote Communication" },
         body: { fa: "فرایندهای ارتباطی کنترل دستگاه‌ها را هم درون شبکه‌ی محلی و هم از راه دور پیاده کردم.", en: "Implemented communication workflows for controlling smart devices both within the local network and remotely." }
@@ -88,8 +107,9 @@ window.PROJECTS = [
         body: { fa: "روی فرایندهای دسترسی کاربران و دستگاه‌ها کار کردم تا دسترسی در سراسر اپ کنترل‌شده باشد.", en: "Worked on user and device access workflows to support controlled access across the application." }
       }
     ],
+    client: { fa: "آلفا اسمارت‌هوم، ایران", en: "Alpha Smart Home, Iran" },
     status: { fa: "منتشر شده و در App Store در دسترس است.", en: "Released and available on the App Store." },
-    tech: ["Swift", "UIKit", "REST APIs", "MQTT", "WebSocket", "ESPTouch v2", "Sign in with Apple"],
+    tech: ["Swift", "UIKit", "REST APIs", "MQTT", "WebSocket", "ESPTouch v2", "Sign in with Apple", "Combine", "Core Data", "CryptoKit", "Keychain", "XCTest"],
     image: "assets/projects/alpha-shome.jpg",
     screenshots: [
       "assets/projects/alpha-shome/01.jpg",
@@ -111,6 +131,7 @@ window.PROJECTS = [
     id: "am-up",
     selected: true,
     year: 2021,
+    to: 2026,
     title: { fa: "AmUp", en: "AmUp" },
     role: { fa: "شبکه‌ی اجتماعی رویدادها", en: "Social events" },
     description: {
@@ -139,10 +160,22 @@ window.PROJECTS = [
       }
     },
     features: {
-      fa: ["پروفایل کاربری و تعامل اجتماعی", "پیدا کردن فعالیت‌ها و رویدادهای نزدیک", "ساخت و مدیریت رویداد", "تجربه‌های مکان‌محور", "فرایند شرکت در رویدادها", "ارتباط و تعامل میان کاربران"],
-      en: ["User profiles and social interactions", "Discovering nearby activities and events", "Creating and managing events", "Location-based experiences", "Event participation workflows", "Social connections and user interactions"]
+      fa: ["پروفایل کاربری و تعامل اجتماعی", "پیدا کردن فعالیت‌ها و رویدادهای نزدیک", "ساخت و مدیریت رویداد", "تجربه‌های مکان‌محور", "فرایند شرکت در رویدادها", "ارتباط و تعامل میان کاربران", "کلاب‌ها، پست‌ها و کامنت‌ها", "چت بلادرنگ", "نوتیفیکیشن و Universal Links", "ورود با حساب گوگل و اپل"],
+      en: ["User profiles and social interactions", "Discovering nearby activities and events", "Creating and managing events", "Location-based experiences", "Event participation workflows", "Social connections and user interactions", "Clubs, posts and comments", "Real-time chat", "Push notifications and universal links", "Sign-in with Google and Apple"]
     },
     highlights: [
+      {
+        title: { fa: "پنج سال توسعه‌ی مداوم", en: "Five Years of Development" },
+        body: { fa: "توسعه‌ی iOS را از اولین طرح‌های Figma تا انتشار در App Store و به‌روزرسانی‌های بعدی پیش بردم.", en: "Led iOS development from the first Figma designs to App Store release and ongoing updates." }
+      },
+      {
+        title: { fa: "رویدادها روی نقشه", en: "Map-based Discovery" },
+        body: { fa: "رویدادها و کلاب‌های اطراف کاربر را با Google Maps و Google Places روی نقشه نمایش دادم.", en: "Built discovery of nearby events and clubs with Google Maps, Google Places and geo queries." }
+      },
+      {
+        title: { fa: "بیش از ۷۰ مسیر API", en: "70+ REST Endpoints" },
+        body: { fa: "اپ را برای رویدادها، درخواست‌های پیوستن، کلاب‌ها، پست‌ها، کامنت‌ها و دنبال‌کننده‌ها به بک‌اند متصل کردم.", en: "Integrated endpoints covering events, join requests, clubs, posts, comments and followers." }
+      },
       {
         title: { fa: "تجربه‌های مکان‌محور", en: "Location-based Experiences" },
         body: { fa: "قابلیت‌های وابسته به مکان را برای پیدا کردن فعالیت‌ها و رویدادها پیاده کردم.", en: "Implemented location-aware functionality to support discovering activities and events." }
@@ -156,8 +189,9 @@ window.PROJECTS = [
         body: { fa: "سرویس‌ها و APIهای اپ را برای پشتیبانی از تعامل کاربران و قابلیت‌های محصول متصل کردم.", en: "Integrated application services and APIs to support user interactions and product functionality." }
       }
     ],
+    client: { fa: "Faraz Partoei، عمان · پروژه‌ای و دورکاری", en: "Faraz Partoei, Oman · Remote contract" },
     status: { fa: "منتشر شده و در App Store در دسترس است.", en: "Released and available on the App Store." },
-    tech: ["Swift", "UIKit", "REST APIs", "Google Maps", "Google Sign-In", "Sign in with Apple"],
+    tech: ["Swift", "UIKit", "REST APIs", "Google Maps", "Google Sign-In", "Sign in with Apple", "Alamofire", "Google Places", "Core Location", "Firebase", "MessageKit"],
     image: "assets/projects/amup.jpg",
     screenshots: [
       "assets/projects/am-up/01.jpg",
@@ -172,6 +206,7 @@ window.PROJECTS = [
     id: "hang",
     selected: true,
     year: 2021,
+    to: 2025,
     title: { fa: "Hang", en: "Hang" },
     role: { fa: "شبکه‌ی اجتماعی و تماس تصویری", en: "Social & video calls" },
     description: {
@@ -200,10 +235,26 @@ window.PROJECTS = [
       }
     },
     features: {
-      fa: ["تماس تصویری بلادرنگ", "ارتباط و تعامل میان کاربران", "پروفایل کاربری و پیدا کردن دیگران", "تجربه‌های تعاملی در حین تماس تصویری", "بازی‌های کوچک در دل تعامل‌های اجتماعی"],
-      en: ["Real-time video calling", "Social connections and user interactions", "User profiles and discovery", "Interactive experiences during video calls", "Mini-games integrated into social interactions"]
+      fa: ["تماس تصویری بلادرنگ", "ارتباط و تعامل میان کاربران", "پروفایل کاربری و پیدا کردن دیگران", "تجربه‌های تعاملی در حین تماس تصویری", "بازی‌های کوچک در دل تعامل‌های اجتماعی", "اتاق‌های تصویری چندنفره و تماس صوتی", "حالت تصویر در تصویر"],
+      en: ["Real-time video calling", "Social connections and user interactions", "User profiles and discovery", "Interactive experiences during video calls", "Mini-games integrated into social interactions", "Multi-user video rooms and voice calls", "Picture in Picture"]
     },
     highlights: [
+      {
+        title: { fa: "معماری و انتقال بک‌اند", en: "Architecture & Backend Migration" },
+        body: { fa: "معماری اپ و ساختار دیتابیس Firestore را طراحی کردم و بعد اپ را به بک‌اند اختصاصی منتقل کردم.", en: "Designed the app architecture and its Firestore data model, then migrated the app to a dedicated backend." }
+      },
+      {
+        title: { fa: "سه SDK تماس", en: "Three Calling SDKs" },
+        body: { fa: "اتاق‌های تصویری چندنفره و تماس صوتی را ساختم و در طول پروژه با Twilio، Jitsi و Agora کار کردم.", en: "Built multi-user video rooms and voice calls, working with Twilio, Jitsi and Agora as the product evolved." }
+      },
+      {
+        title: { fa: "تماس مثل تماس آیفون", en: "Native Calling" },
+        body: { fa: "تماس‌ها با CallKit و PushKit مثل تماس‌های عادی آیفون نمایش داده می‌شوند؛ همراه با اکستنشن‌های نوتیفیکیشن برای تماس‌های ورودی و ازدست‌رفته.", en: "Made calls feel native with CallKit and VoIP push through PushKit, plus notification extensions for incoming and missed calls." }
+      },
+      {
+        title: { fa: "چهار بازی گروهی", en: "Four Multiplayer Mini-games" },
+        body: { fa: "بازی‌هایی داخل اتاق‌های تصویری ساختم که با WebSocket بین بازیکن‌ها همگام می‌شوند.", en: "Developed games played inside video rooms and synchronized over WebSocket." }
+      },
       {
         title: { fa: "تماس تصویری با WebRTC", en: "WebRTC Video Communication" },
         body: { fa: "تجربه‌ی تماس تصویری در iOS را با WebRTC پیاده کردم.", en: "Implemented the iOS video communication experience using WebRTC." }
@@ -217,8 +268,9 @@ window.PROJECTS = [
         body: { fa: "پیاده‌سازی iOS قابلیت‌ها و جریان‌های اصلی اپ با من بود.", en: "Handled the iOS implementation across the application's main features and user workflows." }
       }
     ],
+    client: { fa: "Zyma، آمریکا · پروژه‌ای و دورکاری", en: "Zyma, United States · Remote contract" },
     status: { fa: "به‌صورت عمومی منتشر نشده و توسعه‌ی آن فعلاً متوقف است.", en: "Not publicly released; development is paused." },
-    tech: ["Swift", "UIKit", "WebRTC", "Firebase"],
+    tech: ["Swift", "UIKit", "WebRTC", "Firebase", "Twilio", "Agora", "Jitsi", "CallKit", "PushKit", "WebSocket", "Firestore"],
     image: "",
     screenshots: [],
     links: { appStore: "", googlePlay: "", github: "", website: "" }
@@ -227,6 +279,7 @@ window.PROJECTS = [
     id: "rasht-radio",
     selected: true,
     year: 2019,
+    to: 2020,
     title: { fa: "Rasht Radio", en: "Rasht Radio" },
     role: { fa: "پخش پادکست و ویدیو", en: "Podcast & video player" },
     description: {
@@ -272,8 +325,9 @@ window.PROJECTS = [
         body: { fa: "سرویس‌های محتوا را برای کشف و پخش رسانه داخل اپ متصل کردم.", en: "Integrated content services to support media discovery and playback within the application." }
       }
     ],
+    client: { fa: "Archismdirect، ایران", en: "Archismdirect, Iran" },
     status: { fa: "توسعه به پایان رسیده و پروژه دیگر به‌طور فعال نگهداری نمی‌شود.", en: "Development completed; the project is no longer actively maintained." },
-    tech: ["Swift", "UIKit", "AVFoundation", "REST APIs"],
+    tech: ["Swift", "UIKit", "AVFoundation", "REST APIs", "Alamofire"],
     image: "assets/projects/rasht-radio.jpg",
     screenshots: [
       "assets/projects/rasht-radio/01.jpg",

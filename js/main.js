@@ -95,6 +95,11 @@
   // ---------- projects ----------
   var linkKeys = [["appStore", "work.appStore"], ["sibapp", "work.sibapp"], ["anardoni", "work.anardoni"], ["googlePlay", "work.googlePlay"], ["github", "work.github"], ["website", "work.website"]];
 
+  // to: undefined = a single year, null = ongoing
+  function period(from, to) {
+    if (to === undefined || to === from) return num(from);
+    return num(from) + " — " + (to ? num(to) : t("experience.present"));
+  }
   function text(field, l) { return field ? field[l] || field.en || "" : ""; }
 
   function projectLinks(p) {
@@ -131,7 +136,7 @@
       var head = el("div", { "class": "work-head" });
       head.appendChild(el("span", { "class": "work-index", dir: "ltr" }, pad(i + 1)));
       head.appendChild(el("h3", { dir: "auto" }, title));
-      if (p.year) head.appendChild(el("span", { "class": "work-year" }, num(p.year)));
+      if (p.year) head.appendChild(el("span", { "class": "work-year" }, period(p.year, p.to)));
       body.appendChild(head);
 
       var meta = el("p", { "class": "work-meta" });
@@ -157,7 +162,7 @@
         var li = el("li", { "class": "more-item reveal", id: "project-" + p.id });
         var head = el("div", { "class": "more-head" });
         head.appendChild(el("h4", { dir: "auto" }, text(p.title, l) || p.id));
-        if (p.year) head.appendChild(el("span", { "class": "work-year" }, num(p.year)));
+        if (p.year) head.appendChild(el("span", { "class": "work-year" }, period(p.year, p.to)));
         li.appendChild(head);
         li.appendChild(el("p", { "class": "work-meta" }, text(p.role, l)));
         if (p.description) li.appendChild(el("p", { "class": "more-desc" }, text(p.description, l)));
@@ -184,26 +189,33 @@
   }
 
   // ---------- experience ----------
+  function pointList(points) {
+    var ul = el("ul", { "class": "feature-list timeline-points" });
+    points.forEach(function (s) { ul.appendChild(el("li", null, s)); });
+    return ul;
+  }
+
   function renderExperience() {
     var list = document.getElementById("experienceList");
     list.textContent = "";
     var l = lang();
     (config.experience || []).forEach(function (x) {
       var li = el("li", { "class": "reveal" });
-      var period = x.to === x.from ? num(x.from) : num(x.from) + " — " + (x.to ? num(x.to) : t("experience.present"));
-      li.appendChild(el("p", { "class": "timeline-period" }, period));
+      li.appendChild(el("p", { "class": "timeline-period" }, period(x.from, x.to)));
       var body = el("div");
       var head = el("h3");
       head.appendChild(document.createTextNode(text(x.role, l) + (x.project ? " — " : "")));
       if (x.project) head.appendChild(el("bdi", null, x.project));
       body.appendChild(head);
-      if (x.company && x.company !== x.project) body.appendChild(el("p", { "class": "timeline-org" }, x.company));
+      var org = [x.company !== x.project ? x.company : "", text(x.country, l), text(x.type, l)].filter(Boolean);
+      if (org.length) body.appendChild(el("p", { "class": "timeline-org" }, org.join(" · ")));
       if (x.summary) body.appendChild(el("p", null, text(x.summary, l)));
-      var points = x.points ? x.points[l] || x.points.en : [];
-      if (points && points.length) {
-        var ul = el("ul", { "class": "feature-list timeline-points" });
-        points.forEach(function (s) { ul.appendChild(el("li", null, s)); });
-        body.appendChild(ul);
+      if (x.points) body.appendChild(pointList(x.points[l] || x.points.en));
+      if (x.more) {
+        var more = el("details", { "class": "timeline-more" });
+        more.appendChild(el("summary", null, t("experience.more")));
+        more.appendChild(pointList(x.more[l] || x.more.en));
+        body.appendChild(more);
       }
       if (x.tech && x.tech.length) {
         var chips = el("ul", { "class": "chips timeline-tech" });
@@ -243,7 +255,7 @@
     head.appendChild(el("h1", { "class": "detail-title" }, title));
     head.appendChild(el("p", { "class": "detail-tagline" }, text(p.description, l)));
     var facts = el("dl", { "class": "detail-facts" });
-    [["detail.role", text(p.myRole && p.myRole.title, l)], ["detail.year", p.year ? num(p.year) : ""], ["detail.status", text(p.status, l)]].forEach(function (f) {
+    [["detail.role", text(p.myRole && p.myRole.title, l)], ["detail.client", text(p.client, l)], ["detail.year", p.year ? period(p.year, p.to) : ""], ["detail.status", text(p.status, l)]].forEach(function (f) {
       if (!f[1]) return;
       var d = el("div");
       d.appendChild(el("dt", null, t(f[0])));
