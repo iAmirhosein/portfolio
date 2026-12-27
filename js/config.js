@@ -72,7 +72,7 @@ window.SITE_CONFIG = {
   // خلاصه، فهرست مسئولیت‌ها (points) و تکنولوژی‌ها (tech)
   experience: [
     {
-      from: 2020, to: 2020,
+      from: 2020, to: null,
       role: { fa: "توسعه‌دهنده‌ی iOS", en: "iOS Developer" },
       project: "Alpha Smart Home",
       company: "Alpha Smart Home",
@@ -99,7 +99,7 @@ window.SITE_CONFIG = {
       tech: ["Swift", "UIKit", "Figma", "MQTT", "REST APIs", "Alamofire", "WebSocket", "Socket.IO", "TCP", "Core Data", "User Notifications", "Firebase", "Google Sign-In", "Sign in with Apple"]
     },
     {
-      from: 2021, to: 2021,
+      from: 2021, to: 2025,
       role: { fa: "توسعه‌دهنده‌ی iOS", en: "iOS Developer" },
       project: "Hang",
       company: "Zyma",
@@ -126,7 +126,7 @@ window.SITE_CONFIG = {
       tech: ["Swift", "UIKit", "Figma", "WebRTC", "REST APIs", "Alamofire", "WebSocket", "VoIP", "Agora", "Twilio", "Jitsi", "User Notifications", "Firebase", "Firestore"]
     },
     {
-      from: 2021, to: 2021,
+      from: 2021, to: 2026,
       role: { fa: "توسعه‌دهنده‌ی iOS", en: "iOS Developer" },
       project: "AmUp",
       company: "Faraz Partoei",

@@ -217,7 +217,7 @@ window.PROJECTS = [
         body: { fa: "پیاده‌سازی iOS قابلیت‌ها و جریان‌های اصلی اپ با من بود.", en: "Handled the iOS implementation across the application's main features and user workflows." }
       }
     ],
-    status: { fa: "در حال توسعه.", en: "Currently in development." },
+    status: { fa: "به‌صورت عمومی منتشر نشده و توسعه‌ی آن فعلاً متوقف است.", en: "Not publicly released; development is paused." },
     tech: ["Swift", "UIKit", "WebRTC", "Firebase"],
     image: "",
     screenshots: [],
