@@ -10,6 +10,14 @@ window.SITE_CONFIG = {
   // پیشنهاد: عمودی، حدود ۸۰۰×۱۰۰۰ پیکسل. تا خالی است، «iA» جایش نمایش داده می‌شود.
   photo: "assets/me.jpg",
 
+  // صفحه‌های اپ برای بخش اول، داخل قاب گوشی: [چپ، وسط (جلو)، راست]
+  // اگر پر باشد به‌جای عکس شما نمایش داده می‌شود؛ برای برگشتن به عکس، [] بگذارید
+  heroScreens: [
+    { src: "assets/projects/alpha-shome/01.jpg", alt: "Alpha SHome" },
+    { src: "assets/projects/am-up/01.jpg", alt: "AmUp" },
+    { src: "assets/projects/rasht-radio/02.jpg", alt: "Rasht Radio" }
+  ],
+
   email: "iAmirhosein7@gmail.com",
 
   // فقط یوزرنیم، بدون @ — مثلاً "iAmirhosein"

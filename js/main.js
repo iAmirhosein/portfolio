@@ -61,9 +61,17 @@
   var cvLink = document.getElementById("cvLink");
   if (cvLink) fetch(cvLink.getAttribute("href"), { method: "HEAD" }).then(function (r) { if (r.ok) cvLink.hidden = false; }).catch(function () {});
 
-  // ---------- portrait ----------
-  if (isHome && isSet(config.photo)) {
-    var portrait = document.getElementById("portrait");
+  // ---------- hero visual: app screens in phone frames, or the portrait ----------
+  var portrait = document.getElementById("portrait");
+  if (isHome && config.heroScreens && config.heroScreens.length) {
+    portrait.textContent = "";
+    portrait.classList.add("has-screens");
+    config.heroScreens.forEach(function (s) {
+      var phone = el("span", { "class": "phone" });
+      phone.appendChild(el("img", { src: s.src, alt: s.alt, width: "598", height: "1300" }));
+      portrait.appendChild(phone);
+    });
+  } else if (isHome && isSet(config.photo)) {
     portrait.textContent = "";
     portrait.classList.add("has-photo");
     portrait.appendChild(el("img", { src: config.photo, alt: "Amirhosein Kohansal", width: "800", height: "1000" }));

@@ -328,7 +328,24 @@ html { scroll-padding-top: 88px; }
 .hero-grid { position: relative; z-index: 1; }
 .portrait { border-radius: 32px; }
 .portrait::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 0 var(--glass-hi); pointer-events: none; }
-.portrait:not(.has-photo) { background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); }
+.portrait:not(.has-photo):not(.has-screens) { background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); }
+
+/* hero phones: the middle one in front, the other two fanned out behind it */
+.portrait.has-screens { background: none; overflow: visible; border-radius: 0; direction: ltr; animation: fade-up 1.2s cubic-bezier(.16, 1, .3, 1) both .2s; }
+.portrait.has-screens::after { content: none; }
+.phone {
+  grid-area: 1 / 1; width: 42%; max-width: 250px; padding: 6px; border-radius: 36px; background: #0b0b0d;
+  border: 1px solid rgba(255, 255, 255, .22); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55);
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+.phone:nth-child(1) { transform: translateX(-62%) rotate(-7deg); }
+.phone:nth-child(2) { width: 52%; max-width: 300px; z-index: 1; }
+.phone:nth-child(3) { transform: translateX(62%) rotate(7deg); }
+.portrait .phone img { display: block; height: auto; border-radius: 30px; animation: none; }
+@media (hover: hover) {
+  .portrait.has-screens:hover .phone:nth-child(1) { transform: translateX(-70%) rotate(-9deg); }
+  .portrait.has-screens:hover .phone:nth-child(3) { transform: translateX(70%) rotate(9deg); }
+}
 
 /* kinetic headline: rises out of a mask on load */
 .hello { overflow: hidden; padding-bottom: .08em; }
