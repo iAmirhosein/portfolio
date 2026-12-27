@@ -7,7 +7,7 @@
  *                کارت روی سایت با نشانی ‎#project-<id>‎ قابل لینک است
  *   placeholder  true یعنی نمونه‌ی ساختگی است و روی سایت برچسب «نمونه» می‌خورد
  *   selected     true یعنی در «Selected Work» با Case Study نمایش داده می‌شود؛ بقیه در فهرست «More projects»
- *   year         سال انجام پروژه (عدد میلادی؛ در نسخه‌ی فارسی خودکار با رقم فارسی نمایش داده می‌شود)
+ *   year         سال انجام پروژه (عدد میلادی؛ در نسخه‌ی فارسی خودکار به سال شمسی تبدیل می‌شود)
  *   to           سال پایان (اختیاری)؛ null یعنی «اکنون»
  *   title        { fa, en } عنوان
  *   role         { fa, en } نقش شما یا نوع اپ
@@ -72,7 +72,7 @@ window.PROJECTS = [
     highlights: [
       {
         title: { fa: "در مقیاس واقعی", en: "In Real Use" },
-        body: { fa: "بیش از ۲ هزار دستگاه ثبت‌شده در ۱۵ نوع مختلف، و بیش از ۴۰ نسخه از سال ۲۰۲۱.", en: "2,000+ registered devices across 15 device types, with 40+ versions delivered since 2021." }
+        body: { fa: "بیش از ۲ هزار دستگاه ثبت‌شده در ۱۵ نوع مختلف، و بیش از ۴۰ نسخه از سال ۱۴۰۰.", en: "2,000+ registered devices across 15 device types, with 40+ versions delivered since 2021." }
       },
       {
         title: { fa: "کنترل رمزنگاری‌شده از راه دور", en: "Encrypted Remote Control" },

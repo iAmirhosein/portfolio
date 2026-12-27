@@ -12,7 +12,8 @@
   function lang() { return root.lang === "fa" ? "fa" : "en"; }
   function isSet(v) { return typeof v === "string" && v.trim() !== "" && v.indexOf("REPLACE_ME") === -1; }
   function faDigits(s) { return String(s).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); }
-  function num(s) { return lang() === "fa" ? faDigits(s) : String(s); }
+  // Persian mode shows Shamsi years, like the Persian CV
+  function yearText(y) { return lang() === "fa" ? faDigits(y - 621) : String(y); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function el(tag, attrs, text) {
     var n = document.createElement(tag);
@@ -47,10 +48,11 @@
       rec.node.setAttribute(rec.attr, l === "fa" && fa[rec.key] ? fa[rec.key] : rec.value);
     });
     document.getElementById("langToggle").setAttribute("lang", l === "fa" ? "en" : "fa");
-    var year = new Date().getFullYear();
-    document.getElementById("year").textContent = num(year);
+    // the Shamsi year turns in March, so today's year comes from the calendar instead of yearText
+    var year = l === "fa" ? new Intl.DateTimeFormat("fa-IR-u-ca-persian", { year: "numeric" }).format().replace(/[^۰-۹]/g, "") : new Date().getFullYear();
+    document.getElementById("year").textContent = year;
     if (!isHome) { renderDetail(); return; }
-    document.getElementById("sideYear").textContent = num(year);
+    document.getElementById("sideYear").textContent = year;
     renderProjects();
     renderExpertise();
     renderExperience();
@@ -97,8 +99,8 @@
 
   // to: undefined = a single year, null = ongoing
   function period(from, to) {
-    if (to === undefined || to === from) return num(from);
-    return num(from) + " — " + (to ? num(to) : t("experience.present"));
+    if (to === undefined || to === from) return yearText(from);
+    return yearText(from) + " — " + (to ? yearText(to) : t("experience.present"));
   }
   function text(field, l) { return field ? field[l] || field.en || "" : ""; }
 
